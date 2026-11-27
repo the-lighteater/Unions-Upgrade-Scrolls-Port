@@ -145,6 +145,24 @@ public class ModUtility {
             } catch (ClassNotFoundException ignored) {}
         }
 
+        if (ModList.get().isLoaded("sophisticatedbackpacks")) {
+            try {
+                Class<?> curioClass = Class.forName("net.p3pp3rf1y.sophisticatedbackpacks.backpack.BackpackItem");
+                if (curioClass.isInstance(item)) {
+                    return 2;
+                }
+            } catch (ClassNotFoundException ignored) {}
+        }
+
+        if (ModList.get().isLoaded("artifacts")) {
+            try {
+                Class<?> curioClass = Class.forName("artifacts.item.ArtifactItem");
+                if (curioClass.isInstance(item)) {
+                    return 2;
+                }
+            } catch (ClassNotFoundException ignored) {}
+        }
+
 
         return 0;
     }

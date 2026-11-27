@@ -7,6 +7,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -135,11 +136,22 @@ public class UpgradeScrollProcedure {
     }
 
     public static Component buildMessage(Player player, ItemStack stack, AffixData affix) {
+
+        int rgb = affix.getColorNumber();
+
+        MutableComponent affixName = Component.literal(
+                affix.getDisplayName().toUpperCase()
+        );
+
+        affixName.setStyle(
+                Style.EMPTY
+                        .withColor(TextColor.fromRgb(rgb))
+                        .withObfuscated(affix.getName().equals("fabled"))
+        );
+
         MutableComponent base = Component.literal(player.getName().getString())
                 .append(Component.literal(" rolled the "))
-                .append(Component.literal(affix.getName().toUpperCase())
-                        .setStyle(Style.EMPTY.withObfuscated(affix.getName().equals("fabled")))
-                        .withStyle(style -> style.withColor(affix.getColorNumber())))
+                .append(affixName)
                 .append(Component.literal(" affix on their "))
                 .append(stack.getHoverName().copy());
 

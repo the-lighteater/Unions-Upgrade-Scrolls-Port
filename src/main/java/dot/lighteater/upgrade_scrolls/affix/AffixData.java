@@ -26,23 +26,27 @@ public class AffixData {
     }
 
     public int getColorNumber() {
-        if (colorNum == null)
-            return 0xFFFFFFFF;
-
-        int color;
-
-        try {
-            color = (int) Long.parseLong(
-                    colorNum
-                            .replace("0x", "")
-                            .replace("#", ""),
-                    16
-            );
-        } catch (NumberFormatException e) {
-            return 0xFFFFFFFF;
+        if (colorNum == null || colorNum.isBlank()) {
+            return 0xFFFFFF;
         }
 
-        return color;
+        try {
+            String hex = colorNum.trim()
+                    .replace("#", "")
+                    .replace("0x", "")
+                    .replace("0X", "");
+
+            long value = Long.parseLong(hex, 16);
+
+            if (hex.length() == 8) {
+                value &= 0xFFFFFF;
+            }
+
+            return (int) value;
+
+        } catch (NumberFormatException e) {
+            return 0xFFFFFF;
+        }
     }
 
     public List<AttributeEffect> getEffectsFor(String type) {

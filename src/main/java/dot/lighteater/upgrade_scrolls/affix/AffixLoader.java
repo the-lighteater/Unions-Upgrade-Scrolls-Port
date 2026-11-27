@@ -32,13 +32,43 @@ public class AffixLoader extends SimpleJsonResourceReloadListener {
         double total = 0;
 
         for (Map.Entry<ResourceLocation, JsonElement> entry : jsonMap.entrySet()) {
+
+            // Only load affixes belonging to Upgrade Scrolls.
+            if (!entry.getKey().getNamespace().equals(UpgradeScrolls.MODID)) {
+                UpgradeScrolls.LOGGER.debug(
+                        "[AffixLoader] Skipping foreign affix: {}",
+                        entry.getKey()
+                );
+                continue;
+            }
+
             try {
                 AffixData affix = GSON.fromJson(entry.getValue(), AffixData.class);
+
+                if (affix == null) {
+                    UpgradeScrolls.LOGGER.error(
+                            "[AffixLoader] Null affix data: {}",
+                            entry.getKey()
+                    );
+                    continue;
+                }
+
                 AFFIXES.put(entry.getKey(), affix);
 
+                UpgradeScrolls.LOGGER.debug(
+                        "[AffixLoader] Loaded affix: {} ({})",
+                        entry.getKey(),
+                        affix.getDisplayName()
+                );
+
                 total += affix.getWeight();
+
             } catch (Exception e) {
-                System.err.println("Failed to load affix: " + entry.getKey());
+                UpgradeScrolls.LOGGER.error(
+                        "[AffixLoader] Failed to load affix: {}",
+                        entry.getKey(),
+                        e
+                );
             }
         }
 
